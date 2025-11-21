@@ -160,4 +160,20 @@ export class RepresentanteService {
 
     await this.representanteRepository.save(representante);
   }
+    async recoverPassword(
+    identificador: string,
+    newPassword: string,
+  ): Promise<void> {
+    const representante = await this.findByIdentifier(identificador);
+
+    if (!representante) {
+      throw new NotFoundException('Representante no encontrado');
+    }
+
+    const hashedNewPass = await bcrypt.hash(newPassword, this.SALT_ROUNDS);
+    representante.rpPass = hashedNewPass;
+    representante.updatedAt = this.todayString();
+
+    await this.representanteRepository.save(representante);
+  }
 }

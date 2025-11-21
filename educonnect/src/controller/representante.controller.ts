@@ -23,7 +23,13 @@ class LoginRepresentanteDto {
   @IsString()
   password: string;
 }
+class RecoverPasswordDto {
+  @IsString()
+  identificador: string; // cédula O correo
 
+  @IsString()
+  newPassword: string;
+}
 class ChangePasswordDto {
   @IsString()
   identificador: string; // cédula O correo
@@ -113,6 +119,16 @@ export class RepresentanteController {
     await this.representanteService.changePassword(
       data.identificador,
       data.oldPassword,
+      data.newPassword,
+    );
+    return { ok: true };
+  }
+  @Post('recover-password')
+  async recoverPassword(
+    @Body() data: RecoverPasswordDto,
+  ): Promise<{ ok: boolean }> {
+    await this.representanteService.recoverPassword(
+      data.identificador,
       data.newPassword,
     );
     return { ok: true };
