@@ -25,10 +25,7 @@ export class Notificaciones {
   @Column("character varying", { name: "nt_desc", length: 255 })
   ntDesc: string;
 
-  /**
-   * ✅ Columna actualizada: El tipo de dato en DB es 'boolean'.
-   * Se asume que esta columna se utilizará ahora como indicador de estado (ej. leído, activo).
-   */
+  
   @Column("boolean", { name: "status" })
   status: boolean; // El tipo de TypeScript debe ser boolean
 

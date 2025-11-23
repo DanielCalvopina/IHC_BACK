@@ -112,12 +112,10 @@ export class RepresentanteService {
     await this.representanteRepository.save(representante);
   }
 
-  // 👀 ALUMNOS POR REPRESENTANTE
   async getAlumnos(id: string): Promise<Alumno[]> {
     return this.alumnoService.findByRepresentante(id);
   }
 
-  // 🔐 LOGIN (por cédula O correo)
   async login(
     identificador: string,
     password: string,
@@ -137,7 +135,6 @@ export class RepresentanteService {
     return representante;
   }
 
-  // 🔄 CAMBIO DE CONTRASEÑA (por cédula O correo)
   async changePassword(
     identificador: string,
     oldPassword: string,

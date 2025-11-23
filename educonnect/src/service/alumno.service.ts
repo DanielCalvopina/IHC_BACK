@@ -83,7 +83,6 @@ export class AlumnoService {
     await this.alumnoRepository.save(alumno);
   }
 
-  // 🔗 VINCULAR ALUMNO CON REPRESENTANTE
   async vincularConRepresentante(
     almCed: string,
     rpCed: string,
@@ -128,7 +127,6 @@ export class AlumnoService {
     return this.prsAlmRepository.save(relacion);
   }
 
-  // 👀 OBTENER ALUMNOS POR REPRESENTANTE
   async findByRepresentante(rpCed: string): Promise<Alumno[]> {
     const representante = await this.representanteRepository.findOne({
       where: { rpCed, rpStatus: true },

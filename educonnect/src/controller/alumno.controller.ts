@@ -19,7 +19,6 @@ import { PrsAlm } from '../entity/PrsAlm';
 export class AlumnoController {
   constructor(private readonly alumnoService: AlumnoService) {}
 
-  // 🔹 helper para mapear entity -> DTO
   private toDto(alumno: Alumno): AlumnoDto {
     return {
       id: alumno.almCed,
@@ -62,7 +61,6 @@ export class AlumnoController {
     return { ok: true };
   }
 
-  // 🔗 Vincular alumno con representante (puedes devolver solo estado o la relación)
   @Post('vincular-representante')
   async vincularAlumnoConRepresentante(
     @Body() body: VincularAlumnoRepresentanteDto,
@@ -74,7 +72,6 @@ export class AlumnoController {
     );
   }
 
-  // 👀 Obtener alumnos por representante - también en DTO
   @Get('representante/:rpCed')
   async getAlumnosPorRepresentante(
     @Param('rpCed') rpCed: string,

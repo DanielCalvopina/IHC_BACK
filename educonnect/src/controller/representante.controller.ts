@@ -93,13 +93,11 @@ export class RepresentanteController {
     return { ok: true };
   }
 
-  // 👀 ALUMNOS DEL REPRESENTANTE
   @Get(':id/alumnos')
   async getAlumnos(@Param('id') id: string) {
     return this.representanteService.getAlumnos(id);
   }
 
-  // 🔐 LOGIN (cédula O correo)
   @Post('login')
   async login(
     @Body() data: LoginRepresentanteDto,
@@ -111,7 +109,6 @@ export class RepresentanteController {
     return this.toDto(representante);
   }
 
-  // 🔄 CAMBIO DE CONTRASEÑA
   @Post('change-password')
   async changePassword(
     @Body() data: ChangePasswordDto,
