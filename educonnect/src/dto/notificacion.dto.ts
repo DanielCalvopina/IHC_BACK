@@ -1,9 +1,8 @@
-// src/dto/notificacion.dto.ts
 import { IsBoolean, IsInt, IsOptional, IsString, Length } from 'class-validator';
 import { PartialType } from '@nestjs/mapped-types';
 
-/* ===========
-   ENTRADA
+/* =========== 
+   ENTRADA 
    =========== */
 
 export class CreateNotificacionDto {
@@ -26,6 +25,10 @@ export class CreateNotificacionDto {
   prfCed?: string; // profesor que envía
 
   @IsString()
+  @Length(1, 255)
+  ntAsunto: string; // asunto de la notificación
+
+  @IsString()
   ntDesc: string; // mensaje
 
   @IsBoolean()
@@ -46,12 +49,13 @@ export class CambiarStatusNotificacionDto {
   status: boolean;
 }
 
-/* ===========
-   SALIDA (vista)
+/* =========== 
+   SALIDA (vista) 
    =========== */
 
 export interface NotificacionSimpleViewDto {
   ntId: number;
+  ntAsunto: string;
   ntDesc: string;
   status: boolean;
   fecha: string;

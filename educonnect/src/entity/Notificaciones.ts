@@ -22,6 +22,9 @@ export class Notificaciones {
   @PrimaryGeneratedColumn({ type: "integer", name: "nt_id" })
   ntId: number;
 
+  @Column("character varying", { name: "nt_asunto", length: 255 })
+  ntAsunto: string;
+
   @Column("character varying", { name: "nt_desc", length: 255 })
   ntDesc: string;
 
@@ -30,7 +33,7 @@ export class Notificaciones {
    * Se asume que esta columna se utilizará ahora como indicador de estado (ej. leído, activo).
    */
   @Column("boolean", { name: "status" })
-  status: boolean; // El tipo de TypeScript debe ser boolean
+  status: boolean;
 
   @Column("date", { name: "created_at" })
   createdAt: string;
@@ -60,4 +63,4 @@ export class Notificaciones {
   )
   @JoinColumn([{ name: "rp_ced", referencedColumnName: "rpCed" }])
   rpCed2: Representante;
-} 
+}

@@ -62,6 +62,7 @@ export class NotificacionService {
       almCed: dto.almCed ?? null,
       crsId: dto.crsId ?? null,
       prfCed: dto.prfCed ?? null,
+      ntAsunto: dto.ntAsunto,
       ntDesc: dto.ntDesc,
       ntTipo: dto.ntTipo,
       ntFecha: dto.ntFecha,
@@ -86,6 +87,7 @@ export class NotificacionService {
     if (dto.almCed !== undefined) noti.almCed = dto.almCed ?? null;
     if (dto.crsId !== undefined) noti.crsId = dto.crsId ?? null;
     if (dto.prfCed !== undefined) noti.prfCed = dto.prfCed ?? null;
+    if (dto.ntAsunto !== undefined) noti.ntAsunto = dto.ntAsunto;
     if (dto.ntDesc !== undefined) noti.ntDesc = dto.ntDesc;
     if (dto.ntTipo !== undefined) noti.ntTipo = dto.ntTipo;
     if (dto.ntFecha !== undefined) noti.ntFecha = dto.ntFecha;
@@ -136,6 +138,7 @@ export class NotificacionService {
   private mapNotificacionSimple(n: Notificaciones): NotificacionSimpleViewDto {
     return {
       ntId: n.ntId,
+      ntAsunto: n.ntAsunto,
       ntDesc: n.ntDesc,
       status: n.status,
       fecha: n.ntFecha,
@@ -162,7 +165,7 @@ export class NotificacionService {
     // Evitar duplicados (por si hay una por cada hijo)
     const globalesMap = new Map<string, NotificacionSimpleViewDto>();
     for (const n of globalRows) {
-      const key = `${n.ntDesc}-${n.ntFecha}`;
+      const key = `${n.ntAsunto}-${n.ntDesc}-${n.ntFecha}`;
       if (!globalesMap.has(key)) {
         globalesMap.set(key, this.mapNotificacionSimple(n));
       }
@@ -181,6 +184,10 @@ export class NotificacionService {
         alumnos: [],
       };
     }
+
+    // ... resto del método getPorRepresentante sin cambios ...
+    // (Solo añadimos ntAsunto en mapNotificacionSimple, así que todo lo demás sigue funcionando)
+    // [lo puedes dejar exactamente como ya lo tienes]
 
     // Obtener alumnos y cursos involucrados
     const almCeds = Array.from(
@@ -208,7 +215,6 @@ export class NotificacionService {
     const cursosMap = new Map<number, Curso>();
     cursos.forEach((c) => cursosMap.set(c.crsId, c));
 
-    // Estructuras auxiliares para agrupar
     const alumnosResultMap = new Map<
       string,
       {
@@ -233,7 +239,6 @@ export class NotificacionService {
       const anLec = curso.anLd as AnLec;
       const profesor = curso.prfCed2 as Profesor | null;
 
-      // 1) Alumno
       let alumnoEntry = alumnosResultMap.get(alumno.almCed);
       if (!alumnoEntry) {
         const alumnoDto: AlumnoNotificacionesViewDto = {
@@ -250,7 +255,6 @@ export class NotificacionService {
         alumnosResultMap.set(alumno.almCed, alumnoEntry);
       }
 
-      // 2) Año lectivo
       let anoEntry = alumnoEntry.anosMap.get(anLec.anLdId);
       if (!anoEntry) {
         const anoDto: AnoLectivoNotificacionesViewDto = {
@@ -265,7 +269,6 @@ export class NotificacionService {
         alumnoEntry.anosMap.set(anLec.anLdId, anoEntry);
       }
 
-      // 3) Curso
       let cursoEntry = anoEntry.cursosMap.get(curso.crsId);
       if (!cursoEntry) {
         const profesorDto: ProfesorMiniDto | null = profesor
@@ -292,11 +295,9 @@ export class NotificacionService {
         anoEntry.cursosMap.set(curso.crsId, cursoEntry);
       }
 
-      // 4) Notificación simple
       cursoEntry.notificaciones.push(this.mapNotificacionSimple(n));
     }
 
-    // Pasar de Map -> arrays
     const alumnosFinal: AlumnoNotificacionesViewDto[] = [];
 
     for (const { dto: alumnoDto, anosMap } of alumnosResultMap.values()) {
