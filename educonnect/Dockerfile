@@ -1,23 +1,24 @@
 # ---- build ----
 FROM node:20-alpine AS build
-WORKDIR /app
+WORKDIR /repo
 
-COPY package*.json ./
+# Copiamos package.json + package-lock.json DESDE educonnect/
+COPY educonnect/package*.json ./educonnect/
+WORKDIR /repo/educonnect
 RUN npm ci
 
-COPY . .
+# Copiamos el resto del código
+COPY educonnect/ ./
 RUN npm run build
 
 # ---- run ----
 FROM node:20-alpine
 WORKDIR /app
-
 ENV NODE_ENV=production
 
-COPY package*.json ./
+COPY educonnect/package*.json ./
 RUN npm ci --omit=dev
 
-COPY --from=build /app/dist ./dist
+COPY --from=build /repo/educonnect/dist ./dist
 
-# Railway expone PORT en runtime
 CMD ["node", "dist/main"]
