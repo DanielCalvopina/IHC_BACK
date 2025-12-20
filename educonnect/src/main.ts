@@ -3,6 +3,10 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3500);
+
+  const port = Number(process.env.PORT) || 3500;
+  await app.listen(port, '0.0.0.0');
+
+  console.log(`Listening on ${port}`);
 }
 bootstrap();
